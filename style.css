@@ -1,0 +1,421 @@
+/* うみくる（UmiQru）：見た目。色はライト・ダークの決まった組み合わせ（線の色はグラフごとの並びで見分けやすさを確かめたもの） */
+:root {
+    color-scheme: light;
+    --bg: #f6f6f4;
+    --surface: #fcfcfb;
+    --line: #e4e3df;
+    --grid: #ecebe7;
+    --band: #f0efeb;
+    --text: #0b0b0b;
+    --text-2: #52514e;
+    --text-3: #7a7974;
+    --accent: #0b0b0b;
+    --warn-bg: #fff4e5;
+    --warn-line: #f0c48a;
+    /* 線の色（グラフの中の並び順で検証ずみ） */
+    --s-ecmwf: #2a78d6;
+    --s-gfs: #eb6834;
+    --s-mf: #1baf7a;
+    --s-jma: #6250d6;
+    --s-tide736: #e87ba4;
+    --s-omsea: #8e8e93;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #121211; --surface: #1a1a19; --line: #2e2e2c; --grid: #262624; --band: #222220;
+      --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86; --accent: #f0efec;
+      --warn-bg: #2a2116; --warn-line: #6b4f24;
+      --s-ecmwf: #3987e5; --s-gfs: #d95926; --s-mf: #199e70;
+      --s-jma: #9085e9; --s-tide736: #d55181; --s-omsea: #8e8e93;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --line: #2e2e2c; --grid: #262624; --band: #222220;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86; --accent: #f0efec;
+    --warn-bg: #2a2116; --warn-line: #6b4f24;
+    --s-ecmwf: #3987e5; --s-gfs: #d95926; --s-mf: #199e70;
+    --s-jma: #9085e9; --s-tide736: #d55181; --s-omsea: #8e8e93;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
+  h2 { font-size: 16px; margin: 0 0 8px; font-weight: 700; }
+  .muted { color: var(--text-3); }
+  .sub { color: var(--text-2); }
+  .small { font-size: 13px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* 場所と日 */
+  .controls { display: grid; gap: 8px; margin-bottom: 16px; }
+  .place { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px; }
+  input[type="search"] {
+    appearance: none; -webkit-appearance: none;
+    width: 100%; min-width: 0; font: inherit; font-size: 16px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 16px; height: 40px;
+  }
+  :is(.controls, .seg, .copyrow) button {
+    font: inherit; font-size: 14px; color: var(--text-2);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 4px 16px; height: 40px; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  :is(.controls, .seg, .copyrow) button.primary { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+  :is(.controls, .seg, .copyrow) button[aria-pressed="true"] { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: 0 0 auto; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .sec-head h2 { margin: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: none; border-radius: 0; height: 32px; padding: 0 12px; font-size: 13px; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .place-hint { font-size: 13px; color: var(--text-3); margin: 0; }
+  .chips button.recent { height: 32px; font-size: 13px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .alert { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 8px 16px; margin-bottom: 16px; font-size: 14px; display: flex; gap: 8px; align-items: flex-start; }
+  .alert svg { flex: 0 0 auto; margin-top: 3px; }
+
+  /* まとめ */
+  .summary-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+  .summary-head strong { font-size: 16px; }
+  .where { font-size: 13px; color: var(--text-3); margin: 0; }
+  .place-info { margin: 0 0 16px; }
+  .place-info:empty { margin: 0; }
+  .share-title { font-size: 16px; margin: 0 0 8px; }
+  .share-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
+  .share-note { margin: 8px 0 0; }
+  .share-row .ls-button { min-width: 0; white-space: nowrap; padding-inline: 8px; font-size: 15px; }
+  details.alts { margin-top: 8px; font-size: 13px; }
+  details.alts summary { cursor: pointer; color: var(--text-2); }
+  details.alts ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+  details.alts button { width: 100%; height: 40px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font: inherit; font-size: 14px; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  details.alts button .go { color: var(--text-3); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 0; }
+  .facts .dt { display: block; font-size: 13px; color: var(--text-3); }
+  .facts .dd { display: block; margin: 0; font-size: 20px; font-weight: 700; }
+  .facts .dd .unit { font-size: 13px; font-weight: 400; color: var(--text-2); margin-left: 2px; }
+  .facts .dd .note { display: block; font-size: 13px; font-weight: 400; color: var(--text-2); }
+
+  /* グラフ */
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 13px; color: var(--text-2); }
+  .legend li { display: inline-flex; align-items: center; gap: 8px; }
+  .legend .sw { width: 16px; height: 2px; border-radius: 1px; }
+  .legend .sw.dash { height: 0; border-top: 2px dashed var(--text-3); background: none; }
+  .legend .sw.band { height: 12px; background: var(--band); border: 1px solid var(--line); }
+  .chart { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart text { font-size: 11px; fill: var(--text-3); }
+  .chart .end-label { font-size: 12px; fill: var(--text-2); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 4px 8px 4px 0; border-top: 1px solid var(--grid); }
+  th { font-weight: 400; color: var(--text-2); }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td { white-space: nowrap; }
+  thead th { border-top: none; font-size: 12px; color: var(--text-3); }
+  .key { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .key i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .arrow { display: inline-block; vertical-align: -3px; color: var(--text-2); }
+  .table-wrap { overflow-x: auto; }
+
+  .status { font-size: 13px; color: var(--text-3); margin: 0 0 16px; }
+  /* 読みこみが終わって文がないときは、場所を取らない（空の行を残さない） */
+  .status:empty { margin: 0; }
+  /* 読めなかったものを読みなおすボタン（知らせの行の中の小さいもの） */
+  .status .status-retry { padding: 0 12px; margin-left: 8px; font-size: 13px; vertical-align: middle; }
+  /* 読みこみ中：ボタンに回る輪、知らせの行の下に流れる線、前の場所の表示はゆっくり明るく暗く */
+  .status.is-busy { position: relative; overflow: hidden; color: var(--text); font-size: 14px; font-weight: 700; padding-bottom: 8px; }
+  .status.is-busy::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 2px; background: var(--band); }
+  .status.is-busy::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40%; height: 4px; border-radius: 2px; background: var(--accent); animation: status-run 1s linear infinite; }
+  @keyframes status-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+  #place-go.is-busy::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  body.is-loading :is(#place-info, #alert, main .card, #tabs) { animation: dim-pulse 1.2s ease-in-out infinite; }
+  @keyframes dim-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.65; } }
+  @media (prefers-reduced-motion: reduce) {
+    .status.is-busy::after, #place-go.is-busy::before { animation: none; }
+    body.is-loading :is(#place-info, #alert, main .card, #tabs) { animation: none; opacity: 0.4; }
+  }
+  #place-go:disabled { cursor: wait; }
+  .tides { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--text-2); margin-top: 8px; }
+  details.howto summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  details.howto summary::-webkit-details-marker { display: none; }
+  details.howto summary .sub { font-weight: 400; font-size: 13px; }
+  details.howto[open] summary { margin-bottom: 8px; }
+  .steps { margin: 0; padding-left: 24px; display: grid; gap: 8px; font-size: 14px; }
+  .steps li::marker { color: var(--text-3); }
+  .copyrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  code.param { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--band); border-radius: 4px; padding: 2px 8px; word-break: break-all; }
+  footer { font-size: 12px; color: var(--text-3); line-height: 1.8; }
+  footer a { color: var(--text-2); }
+  .waverows { display: grid; gap: 8px; }
+  .waverow { display: grid; grid-template-columns: 88px minmax(0, 1fr) 64px; grid-template-areas: "day bar num" "text text text"; gap: 0 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--grid); color: var(--text-2); }
+  .waverow:first-child { border-top: none; }
+  .waverow.on { color: var(--text); }
+  .waverow.on .wr-day { font-weight: 700; }
+  .wr-day { grid-area: day; font-size: 14px; }
+  .wr-bar { grid-area: bar; height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+  /* 気象庁の棒は、グラフの気象庁の点線と同じ灰色（WAM の青とまちがえないように） */
+  .wr-bar span { display: block; height: 100%; background: var(--text-3); border-radius: 4px; }
+  .wr-num { grid-area: num; text-align: right; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wr-num .unit, .facts .dd .unit { font-size: 13px; font-weight: 400; color: var(--text-2); margin-left: 2px; }
+  .wr-text { grid-area: text; font-size: 13px; }
+  tr.on th, tr.on td { color: var(--text); font-weight: 700; }
+  td.wrap { white-space: normal; }
+  th { white-space: nowrap; }
+  table.compact { font-size: 12px; }
+  .timeline { overflow-x: auto; margin-top: 8px; -webkit-overflow-scrolling: touch; }
+  table.tl { width: auto; border-collapse: separate; border-spacing: 0; font-size: 12px; margin: 0; }
+  table.tl th, table.tl td { padding: 4px 0; text-align: center; min-width: 40px; border-top: 1px solid var(--grid); }
+  table.tl thead th { border-top: none; }
+  table.tl .stick { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; min-width: 64px; padding-right: 8px; }
+  table.tl .on { background: var(--band); color: var(--text); font-weight: 700; }
+  table.tl td .arrow { display: block; margin: 0 auto 2px; }
+  table.tl td { cursor: pointer; }
+  table.tl .tl-dir { display: block; font-size: 11px; color: var(--text-3); line-height: 1.3; }
+  table.tl .on .tl-dir { color: var(--text-2); }
+  table.compact th, table.compact td { padding-right: 4px; }
+  table.compact .arrow { width: 12px; height: 12px; vertical-align: -2px; }
+  table.compact .key { gap: 4px; }
+  .facts .dd.text { font-size: 16px; }
+
+/* 名前と、ひとこと（Q キットの ls-brand）の下のあき */
+.ls-brand { margin-top: 8px; }
+.ls-brand-copy { margin-bottom: 16px; }
+
+/* 天気の表：色を付けたマスでも、えらんだ時刻がわかるように枠を */
+table.tl td.on[style] { box-shadow: inset 0 0 0 2px var(--text-2); }
+table.jma-days th[rowspan] { vertical-align: top; white-space: nowrap; }
+table.jma-days tr.pop td { border-top: none; padding-top: 2px; padding-bottom: 2px; }
+table.jma-days tr.day-head td, table.jma-days tr.day-head th { padding-top: 8px; }
+table.jma-days td.pct { width: 72px; border-radius: 4px; padding-right: 8px; }
+table.jma-days tr.pop.on td:first-child { font-weight: 700; color: var(--text); }
+.wx-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-3); margin: 8px 0 0; }
+.wx-key i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 2px; }
+.wx-key i:last-of-type { margin-right: 6px; }
+/* 色の見本（js/format.js の rainCell・気温の色と同じ） */
+.wx-key .is-rain-lo { background: rgba(42,120,214,.2); }
+.wx-key .is-rain-mid, .wx-key .is-cold { background: rgba(42,120,214,.5); }
+.wx-key .is-rain-hi { background: rgba(42,120,214,.85); }
+.wx-key .is-base { background: transparent; border: 1px solid var(--line); }
+.wx-key .is-hot { background: rgba(235,104,52,.5); }
+/* 表・グラフの下の小さな見出し（気象庁の波の予報・Parameter の書き方）と、1時間ごとの表の読み方のひとこと */
+.sub-head { margin: 16px 0 8px; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.tl-hint { margin: 16px 0 0; color: var(--text-2); }
+.howto-lead { margin: 0 0 8px; }
+.howto-note { margin: 8px 0 0; }
+
+/* 線アイコン（Q キットの ls-icon）。見出しの字と同じ色、まとめの項目は うすい字の色 */
+h2 .ls-icon, .facts .dt .ls-icon { vertical-align: -0.15em; }
+.alert .ls-icon { flex: 0 0 auto; margin-top: 3px; color: var(--text-2); }
+
+/* 出どころ：1つを1行に、左の頭から */
+.credits-head { margin: 0 0 4px; font-weight: 700; color: var(--text-2); }
+ul.credits { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 2px; }
+ul.credits li { padding-left: 0; }
+ul.credits b { font-weight: 700; color: var(--text-2); margin-right: 8px; }
+footer p { margin: 0; }
+
+/* それぞれの予報（波・風のグラフの下） */
+details.models { margin-top: 8px; font-size: 13px; color: var(--text-2); }
+details.models summary { cursor: pointer; color: var(--text-3); }
+details.models ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+details.models li { display: grid; grid-template-columns: 16px auto minmax(0, 1fr); gap: 8px; align-items: baseline; }
+details.models li i { width: 16px; height: 2px; border-radius: 1px; align-self: center; }
+details.models li i.dash { height: 0; border-top: 2px dashed var(--text-3); background: none; }
+details.models li b { white-space: nowrap; color: var(--text); }
+
+/* まとめ（ウィジェットと同じ見え方）：小さいグラフと、押すと詳しい欄へ飛ぶ項目 */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+section[id^="sec-"], #tabs, #place-info { scroll-margin-top: 8px; }
+/* タブの帯は上に残るので、欄の中の段へ送るときは帯の高さぶんあける */
+#waves { scroll-margin-top: 112px; }
+/* まとめ：潮（天気も）・波・風のまとまり（グラフ → 数字のカード）。上から1つずつ。広い画面では、左にグラフ・右に数字（境目はどれも同じ位置） */
+.sum-groups { display: grid; gap: 24px; }
+.sum-group { display: grid; gap: 8px; align-content: start; min-width: 0; }
+@media (min-width: 640px) {
+  /* グラフとカードの境目は、どのまとまりも同じ位置（半分ずつ）。カードは2列 */
+  .sum-group { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .sum-group .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+a.mini { display: block; min-width: 0; color: inherit; text-decoration: none; border: 1px solid var(--grid); border-radius: 8px; padding: 8px 8px 4px; }
+.mini-title { display: flex; align-items: center; gap: 2px; font-size: 13px; color: var(--text-2); }
+.mini-title .go { margin-left: auto; }
+/* 小さいグラフの字（目盛り・満潮干潮の時刻）も、ライト・ダークに合わせた字の色 */
+.chart .mini-tick, #mini-wave text, #mini-tide text, #mini-wind text { font-size: 9px; fill: var(--text-3); }
+.facts a.fact { display: block; position: relative; color: inherit; text-decoration: none; border-radius: 8px; padding: 4px 24px 4px 0; }
+.facts a.fact .go, .mini-title .go { color: var(--text-3); font-size: 14px; }
+.facts a.fact .go { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
+@media (hover: hover) { .facts a.fact:hover, a.mini:hover { background: var(--band); } }
+a.fact:focus-visible, a.mini:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+
+/* 同じ機関の2つ目の計算は、同じ色の点線（見本も点線） */
+.sw-dash { display: block; flex: 0 0 auto; }
+
+/* くわしい欄のタブ（Q キットの ls-tabs を、うみくるの色で。ダークでも同じ決まりの色） */
+#tabs {
+  --ls-tabs-bg: var(--band); --ls-line: var(--line); --ls-surface: var(--surface);
+  --ls-text: var(--text); --ls-subtext: var(--text-2);
+  margin-bottom: 16px;
+}
+#tabs .ls-tab { font: inherit; font-weight: 600; padding: 0; white-space: nowrap; }
+/* タブが6つでも、320px の幅で1行に */
+@media (max-width: 400px) { #tabs .ls-tab { font-size: 14px; } }
+#tabs .ls-tab:focus-visible { outline: 2px solid var(--text-2); outline-offset: -2px; }
+
+/* 海の日記（日記タブ）。Q キットの入力・チップ・ボタンを、うみくるの色で */
+#sec-diary {
+  --ls-surface: var(--surface); --ls-surface-sub: var(--band); --ls-bg: var(--bg);
+  --ls-text: var(--text); --ls-subtext: var(--text-2); --ls-faint: var(--text-3);
+  --ls-line: var(--line); --ls-line-strong: var(--line);
+  --ls-accent: var(--accent); --ls-accent-strong: var(--accent);
+}
+#sec-diary .ls-button.is-primary { color: var(--surface); }
+#sec-diary h2 .ls-icon { vertical-align: -0.15em; }
+.diary-lead { margin: 0 0 16px; }
+.diary-form { display: grid; gap: 16px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--grid); }
+.diary-form[hidden] { display: none; }
+.diary-form-title, .diary-day-title { font-size: 15px; margin: 0; }
+.diary-at { margin: 0; display: flex; align-items: center; gap: 8px; }
+.diary-note { margin: -8px 0 0; }
+.saw-row { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: center; }
+.saw-key { font-size: 13px; color: var(--text-2); }
+/* 写真・釣果を書く欄：写真 | 時刻・魚・匹・cm | 外す */
+.items { display: grid; gap: 8px; }
+.items:empty { display: none; }
+.item { display: grid; grid-template-columns: 64px minmax(0, 1fr) 40px; gap: 8px; align-items: start; }
+.item-pic { width: 64px; height: 64px; border-radius: 8px; background: var(--band); display: grid; place-items: center; color: var(--text-3); overflow: hidden; cursor: pointer; } /* 押すとその釣果に写真をつける（中に見えない写真の欄） */
+.item-pic img { width: 100%; height: 100%; object-fit: cover; }
+.item-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.item-fields .ls-input { padding-inline: 8px; min-width: 0; }
+.item-add { display: flex; flex-wrap: wrap; gap: 8px; }
+.item-add label.ls-button { cursor: pointer; }
+/* iPhone で日付・時刻の欄がずれないように */
+#sec-diary input[type="date"], #sec-diary input[type="time"] { appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; text-align: left; }
+#sec-diary input[type="time"]::-webkit-date-and-time-value, #sec-diary input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+.diary-actions { margin-top: 8px; }
+
+/* カレンダー */
+.cal-bar { display: grid; grid-template-columns: 40px auto minmax(0, 1fr) 40px; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cal-bar strong { font-size: 16px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 16px; }
+.cal-head { font-size: 12px; color: var(--text-3); text-align: center; }
+.cal-day { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 56px; padding: 4px 0; font: inherit; font-size: 14px; color: var(--text-2); background: none; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+.cal-day.is-today .cal-num { color: var(--text); font-weight: 700; }
+.cal-day[aria-pressed="true"] { border-color: var(--text); color: var(--text); }
+.cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-2); margin-top: 4px; }
+.cal-pic { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; background: var(--band); }
+@media (hover: hover) { .cal-day:hover { background: var(--band); } }
+
+/* えらんだ日の日記 */
+#diary-day { display: grid; gap: 16px; }
+.entry { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--grid); }
+.entry-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.entry-place { display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 14px; color: var(--text-2); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.entry-line, .entry-memo { margin: 0; font-size: 14px; }
+.entry-memo { white-space: pre-wrap; }
+/* 日記の並び：はじめ → 写真・釣果 → おわり（左の線と点） */
+.tl-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.tl-step { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; position: relative; }
+.tl-step::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; border-left: 2px solid var(--grid); }
+.tl-step:first-child::before { top: 16px; }
+.tl-step:last-child::before { bottom: calc(100% - 16px); }
+.tl-dot { position: relative; z-index: 1; width: 32px; height: 32px; margin-top: 4px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); display: grid; place-items: center; color: var(--text-2); }
+/* 丸やボタンの中に1つだけ置くしるしは、字の横のすきま（is-text）をなくして、まん中に */
+:is(.tl-dot, .ls-icon-button) > .ls-icon { margin: 0; }
+.tl-step.is-start .tl-dot, .tl-step.is-end .tl-dot { width: 16px; height: 16px; margin: 12px 8px 0; }
+.tl-step.is-item .tl-dot { border-color: var(--text-2); }
+.tl-body { display: grid; gap: 4px; justify-items: start; text-align: left; font: inherit; color: var(--text); background: none; border: none; padding: 8px 0; cursor: pointer; }
+.tl-line { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 14px; }
+.tl-time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.tl-pic { width: 160px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--band); }
+.tl-cond { font-size: 12px; color: var(--text-2); }
+@media (hover: hover) { .tl-body:hover .tl-time { text-decoration: underline; } }
+#diary-day > *, .entry > * { min-width: 0; }
+.day-table { overflow-x: auto; max-width: 100%; }
+.day-table table.tl td { cursor: default; }
+.day-table th .ls-icon { display: block; margin: 0 auto 2px; }
+dl.cond { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 8px 0 0; font-size: 13px; }
+dl.cond dt { color: var(--text-3); white-space: nowrap; }
+dl.cond dd { margin: 0; }
+/* 写真を大きく見る窓 */
+dialog.viewer { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); }
+dialog.viewer::backdrop { background: rgba(0, 0, 0, 0.6); }
+.viewer-in { display: grid; gap: 8px; padding: 16px; }
+.viewer-bar { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 8px; align-items: start; }
+.viewer-pic { display: block; width: 100%; max-height: 60dvh; object-fit: contain; border-radius: 8px; background: var(--band); }
+.viewer-title { margin: 0; font-weight: 700; }
+.viewer-nav { margin-top: 8px; }
+.diary-where { margin-bottom: 16px; }
+.diary-where[hidden] { display: none; }
+.diary-where a { color: inherit; font-weight: 700; }
+.where-in { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.where-in p { margin: 0; }
+.where-steps { margin: 0; padding-left: 24px; display: grid; gap: 4px; }
+.where-steps .ls-icon { vertical-align: -0.15em; }
+.entry-actions { display: flex; gap: 8px; }
+.entry-actions .ls-button { min-height: 32px; font-size: 13px; padding: 0 16px; }
+
+/* 週のはじまり・書き出し */
+details.diary-keep { margin-top: 16px; font-size: 13px; }
+details.diary-keep summary { cursor: pointer; color: var(--text-3); }
+.diary-keep-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.diary-keep-row label.ls-button { cursor: pointer; }
+details.diary-keep p { margin: 8px 0 0; }
+.entry-send { margin-top: 8px; }
+.entry-bot { margin-top: 8px; }
+/* 地図で選ぶ：地図・写真の切りかえと「現在地」を1行に */
+.map-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+/* 地図で選ぶ：潮の地点の丸の見分け方（js/mappick.js の MARK と同じ色） */
+.map-legend { margin: 8px 0 0; color: var(--text-2); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.map-legend .key { white-space: nowrap; } /* 丸と字は、ひとまとまりで折りかえす */
+.map-legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0e6e9e; background: #fff; vertical-align: -2px; margin-right: 4px; }
+.map-legend .dot.is-jma { border-color: #6250d6; }
+.map-legend .dot.is-both { border-color: #0e6e9e; background: #6250d6; } /* 「くらぶボットに送る」は別の行に（3つ並べるとスマホの幅に入らない） */
+
+/* 磯割（まとめの下。data/isowari.json の島だけ） */
+.iso { display: grid; gap: 8px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--grid); min-width: 0; }
+.iso-title { margin: 0; font-size: 15px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.iso-title .ls-icon { vertical-align: -0.15em; }
+.iso-none { margin: 0; }
+table.iso-days { margin-top: 0; }
+table.iso-days th, table.iso-days td { white-space: nowrap; padding: 4px 6px 4px 0; text-align: left; }
+table.iso-days th:last-child, table.iso-days td:last-child { padding-right: 0; }
+table.iso-days .num { text-align: right; }
+table.iso-days tbody tr { cursor: pointer; }
+table.iso-days tbody tr.on { background: var(--band); }
+table.iso-days tbody tr.on th, table.iso-days tbody tr.on td { font-weight: 700; }
+.iso-note { margin: 0; }
+.iso-note a { color: inherit; }
+/* 渡船の船の色（家中 黄・家本 紫・高見 緑）。丸と、うすく塗ったマス。色は背景にまぜて、夜の画面でもまぶしくしない */
+.ferry-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ferry, var(--line)); margin-right: 4px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
+table.iso-days .is-ferry { background: color-mix(in srgb, var(--ferry) 28%, var(--surface)); padding-left: 6px; }
+table.iso-days thead .is-ferry { background: color-mix(in srgb, var(--ferry) 45%, var(--surface)); }
+table.iso-days tbody tr.on .is-ferry { background: color-mix(in srgb, var(--ferry) 50%, var(--surface)); }
+.iso-src { margin: 4px 0 0; padding-left: 16px; display: grid; gap: 4px; }
+/* 渡船のピル：丸・渡船の名前・その日の磯（選んだものは枠が濃い） */
+.iso-pills { gap: 8px; }
+.iso-pill { display: inline-flex; align-items: center; gap: 4px; }
+.iso-pill .ferry-dot { margin-right: 2px; }
+.iso-pill-ferry { color: var(--text-2); }
+.iso-pill strong { font-weight: 700; color: var(--text); }
+.iso-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--ferry) 30%, var(--surface)); }
+
+/* 地図で選ぶ（js/mappick.js）。地図のしるしは Q キットにないので、ここで（Lucide の map） */
+.ls-icon[data-icon="map"] { --ls-i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z%22/%3E%3Cpath d=%22M15 5.764v15%22/%3E%3Cpath d=%22M9 3.236v15%22/%3E%3C/svg%3E"); }
+dialog#map-pick { width: min(720px, calc(100vw - 32px)); }
+.map-in { gap: 8px; }
+.map-box { height: min(56dvh, 480px); min-height: 240px; border-radius: 8px; border: 1px solid var(--line); background: var(--band); }
+.map-in p { margin: 0; }
+.map-ll strong { font-variant-numeric: tabular-nums; }
+.map-name { display: grid; gap: 4px; }
+.map-box .leaflet-control-attribution { font-size: 11px; }
